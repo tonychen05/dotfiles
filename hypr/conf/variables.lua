@@ -1,6 +1,6 @@
 return {
     terminal = "ghostty",
-    fileManager = "dolphin",
+    fileManager = "thunar",
     menu = "rofi",
     browser = "brave",
 }

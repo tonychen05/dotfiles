@@ -43,10 +43,10 @@ hl.window_rule({
     allows_input = true,
 })
 
--- Dolphin File Explorer floating
+-- Thunar File Explorer floating
 hl.window_rule({
-    name = "dolphin-floating",
-    match = { class = "org.kde.dolphin" },
+    name = "thunar-floating",
+    match = { class = "thunar" },
     float = true,
     size = { 955, 590 },
 })
