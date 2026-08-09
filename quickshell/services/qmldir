@@ -1,0 +1,5 @@
+module services
+singleton Battery   1.0 Battery.qml
+singleton Bluetooth 1.0 Bluetooth.qml
+singleton Network   1.0 Network.qml
+singleton Audio     1.0 Audio.qml

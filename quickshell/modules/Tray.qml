@@ -2,7 +2,10 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Layouts
-import "."
+import qs.modules
+
+// Note: the QML-exported type for tray entries is SystemTrayItem,
+// not StatusNotifierItem (that's only the internal C++ class name).
 
 Rectangle {
   color:          Colors.bg
@@ -21,6 +24,8 @@ Rectangle {
       model: SystemTray.items
 
       delegate: Item {
+        required property SystemTrayItem modelData
+
         implicitWidth:  16
         implicitHeight: 16
 
@@ -33,7 +38,7 @@ Rectangle {
         MouseArea {
           anchors.fill: parent
           acceptedButtons: Qt.LeftButton | Qt.RightButton
-          onClicked: {
+          onClicked: (mouse) => {
             if (mouse.button === Qt.RightButton)
               modelData.menu.open(this, Qt.point(0, height))
             else

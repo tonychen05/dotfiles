@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
-import "."
+import qs.modules
 
 Rectangle {
   color:          Colors.bg

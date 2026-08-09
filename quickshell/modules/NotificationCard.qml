@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell.Services.Notifications
-import "."
+import qs.modules
 
 Item {
   id: card
