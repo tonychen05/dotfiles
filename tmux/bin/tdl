@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# tdl: tmux dev layout - editor (left), agent(s) (right), terminal (bottom)
+# Usage: tdl <agent> [agent2 ...]   e.g. tdl claude / tdl claude codex
+
+set -euo pipefail
+
+if [ $# -eq 0 ]; then
+  echo "Usage: tdl <agent> [agent2 ...]   (e.g. claude, codex, opencode)" >&2
+  exit 1
+fi
+
+for agent in "$@"; do
+  if ! command -v "$agent" >/dev/null 2>&1; then
+    echo "tdl: '$agent' not found on PATH" >&2
+    exit 1
+  fi
+done
+
+session="$(basename "$PWD")"
+
+if tmux has-session -t "$session" 2>/dev/null; then
+  if [ -n "${TMUX:-}" ]; then
+    tmux switch-client -t "$session"
+  else
+    tmux attach-session -t "$session"
+  fi
+  exit 0
+fi
+
+editor="${EDITOR:-nvim}"
+
+# tmux creates detached sessions at a small default size, then rescales on
+# attach - and that rescale does not preserve split percentages. Creating at
+# the real terminal size up front avoids the rescale entirely.
+cols=$(tput cols 2>/dev/null || echo 190)
+lines=$(tput lines 2>/dev/null || echo 50)
+
+tmux new-session -d -s "$session" -n main -c "$PWD" -x "$cols" -y "$lines"
+editor_pane=$(tmux display-message -p -t "$session:main" '#{pane_id}')
+tmux send-keys -t "$editor_pane" "$editor ." C-m
+
+# bottom strip, full width, for a plain shell
+tmux split-window -v -p 20 -t "$editor_pane" -c "$PWD"
+
+# right column, carved out of the top (editor) region only
+agent_pane=$(tmux split-window -h -p 30 -t "$editor_pane" -c "$PWD" -P -F '#{pane_id}')
+tmux send-keys -t "$agent_pane" "$1" C-m
+shift
+
+# additional agents stack below the first, still within the right column
+for agent in "$@"; do
+  agent_pane=$(tmux split-window -v -t "$agent_pane" -c "$PWD" -P -F '#{pane_id}')
+  tmux send-keys -t "$agent_pane" "$agent" C-m
+done
+
+tmux select-pane -t "$editor_pane"
+
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "$session"
+else
+  tmux attach-session -t "$session"
+fi
