@@ -52,8 +52,20 @@ hl.window_rule({
 })
 
 -- Bitwarden floating
+-- Note: matched on class, not title. The extension popup maps with
+-- initialTitle "_crx_<id>" and only sets the real title ("Bitwarden")
+-- a moment later via JS -- by then Hyprland's one-shot float rule has
+-- already been evaluated and missed it. class is correct from map time.
 hl.window_rule({
     name = "bitwarden-floating",
-    match = { title = "Bitwarden" },
+    match = { class = ".*nngceckbapebfimnlniiiahkandclblb.*" },
     float = true,
+    -- Wayland gives windows no say in their own screen position, and
+    -- Hyprland has no idea where inside the browser's toolbar the
+    -- extension icon sits -- cursor position is the closest available
+    -- proxy for "where this was invoked from". Clamped to stay on-screen.
+    move = {
+        "min(max(cursor_x-window_w/2,0),monitor_w-window_w)",
+        "min(max(cursor_y-window_h/2,0),monitor_h-window_h)",
+    },
 })
