@@ -77,6 +77,9 @@ eval "$(starship init zsh)"
 # rbenv
 eval "$(rbenv init -)"
 
+# try-cli
+eval "$(try init)"
+
 # Yazi Shell Wrapper
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
