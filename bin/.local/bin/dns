@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# (systemd-resolved is inactive on this system, so DNS is overridden
+# per-connection via NetworkManager rather than a global resolved override.)
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: dns [provider|ip...|auto]
+
+  dns                  Show current DNS servers
+  dns Cloudflare       Use Cloudflare (1.1.1.1, 1.0.0.1)
+  dns Google           Use Google (8.8.8.8, 8.8.4.4)
+  dns <ip> [ip...]     Use custom DNS server(s)
+  dns auto             Revert to DHCP-provided DNS
+EOF
+}
+
+CLOUDFLARE="1.1.1.1 1.0.0.1"
+GOOGLE="8.8.8.8 8.8.4.4"
+
+active_connections() {
+  nmcli -t -f NAME,TYPE connection show --active \
+    | awk -F: '$2=="802-11-wireless" || $2=="802-3-ethernet" {print $1}'
+}
+
+show_current() {
+  local conn dns found=0
+  while IFS= read -r conn; do
+    [ -z "$conn" ] && continue
+    found=1
+    dns="$(nmcli -g ipv4.dns connection show "$conn")"
+    echo "$conn: ${dns:-auto (DHCP)}"
+  done < <(active_connections)
+  [ "$found" -eq 1 ] || echo "dns: no active connection" >&2
+}
+
+apply_dns() {
+  local servers="$1" conn
+  while IFS= read -r conn; do
+    [ -z "$conn" ] && continue
+    if [ "$servers" = "auto" ]; then
+      nmcli connection modify "$conn" ipv4.ignore-auto-dns no ipv4.dns ""
+    else
+      nmcli connection modify "$conn" ipv4.ignore-auto-dns yes ipv4.dns "$servers"
+    fi
+    nmcli connection up "$conn" >/dev/null
+  done < <(active_connections)
+}
+
+main() {
+  if [ $# -eq 0 ]; then
+    show_current
+    return
+  fi
+
+  case "$1" in
+    -h|--help|help)
+      usage
+      return
+      ;;
+    auto)
+      apply_dns auto
+      echo "DNS reverted to DHCP."
+      return
+      ;;
+  esac
+
+  case "${1,,}" in
+    cloudflare)
+      apply_dns "$CLOUDFLARE"
+      echo "DNS set to Cloudflare."
+      ;;
+    google)
+      apply_dns "$GOOGLE"
+      echo "DNS set to Google."
+      ;;
+    *)
+      apply_dns "$*"
+      echo "DNS set to: $*"
+      ;;
+  esac
+}
+
+main "$@"
