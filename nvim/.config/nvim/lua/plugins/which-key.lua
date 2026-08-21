@@ -7,5 +7,12 @@ return {
         { "<c-space>", desc = "Increment Selection", mode = { "x", "n" } },
       },
     },
+    keys = {
+      {
+        "<leader>?",
+        function() require("which-key").show() end,
+        desc = "Show Keymaps",
+      },
+    },
   }
 }
