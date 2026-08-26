@@ -123,7 +123,7 @@ how() {
   setopt NO_GLOB
   local query="$*"
   local prompt="You are a command line expert. The user wants to run a command but they don't know how. Here is what they asked: ${query}. Return ONLY the exact shell command needed. Do not prepend with an explanation, no markdown, no code blocks - just return the raw command you think will solve their query."
-  gemini -p "$prompt" -m gemini-2.5-flash-lite --output-format text --no-telemetry
+  codex exec --model gpt-5.4-mini --skip-git-repo-check --sandbox read-only --output-last-message /dev/stdout "$prompt" 2>/dev/null
 }
 
 # zprof
