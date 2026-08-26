@@ -24,7 +24,7 @@ return {
         html = { "prettier" },
         json = { "prettier" },
         yaml = { "prettier" },
-        markdown = { "prettier" },
+        markdown = { "deno_fmt" },
         lua = { "stylua" },
         python = { "isort", "black" },
         sql = { "sqlfluff" }
