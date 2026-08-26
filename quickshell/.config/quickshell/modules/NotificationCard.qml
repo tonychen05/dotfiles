@@ -52,7 +52,6 @@ Item {
     id: bg
     anchors.fill: parent
     implicitHeight: contentRow.implicitHeight + 24
-    radius: 14
     color:  card.hovered ? Colors.surface : Colors.bg
     border.width: 1
     border.color: Qt.rgba(1, 1, 1, 0.04)
@@ -75,10 +74,8 @@ Item {
         left:   parent.left
         top:    parent.top
         bottom: parent.bottom
-        margins: 6
       }
       width:  3
-      radius: 2
       color:  card.accent
     }
 
