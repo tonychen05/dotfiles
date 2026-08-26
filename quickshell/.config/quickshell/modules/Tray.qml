@@ -39,10 +39,15 @@ Rectangle {
           anchors.fill: parent
           acceptedButtons: Qt.LeftButton | Qt.RightButton
           onClicked: (mouse) => {
-            if (mouse.button === Qt.RightButton)
-              modelData.menu.open(this, Qt.point(0, height))
-            else
-              modelData.activate()
+            if (mouse.button === Qt.RightButton) {
+              if (modelData.hasMenu) {
+                const position = QsWindow.itemPosition(parent)
+                modelData.display(QsWindow.window, position.x, position.y + parent.height)
+              }
+              return
+            }
+
+            modelData.activate()
           }
         }
       }
