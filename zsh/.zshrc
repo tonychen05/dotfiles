@@ -113,9 +113,8 @@ alias cat='bat --pager=never'
 alias shutdown='systemctl poweroff'
 alias vim='$EDITOR'
 alias dots='cd ~/dotfiles/'
-alias pulse-close="sudo /opt/pulsesecure/bin/startup.sh stop && kill -9 $(ps aux | grep pulseUI | awk '{print $2}')"
-alias pulse-start='sudo /opt/pulsesecure/bin/startup.sh start'
-alias pulse-restart='sudo /opt/pulsesecure/bin/startup.sh restart'
+
+alias forticlient='/opt/forticlient/forticlient-cli'
 
 # how: Generate exact shell command from natural language; reasoning off; no execution; globbing disabled; inserts into buffer
 # Adapted from github/iannuttall
