@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import qs.modules
 
 ShellRoot {
+  // Shell services and one bar per connected display.
   NotificationServer {
     id: notifServer
     keepOnReload: true
@@ -89,7 +90,7 @@ ShellRoot {
           spacing: 4
           Tray      {}
           Wifi      {}
-          Bluetooth {}
+          Bluetooth { ownerId: bar.modelData.name }
           Battery   {}
           Sound     {}
           Clock     {}
