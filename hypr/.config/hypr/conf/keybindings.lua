@@ -20,8 +20,11 @@ hl.bind(mainMod .. " + Apostrophe", hl.dsp.layout("togglesplit")) -- Toggle Spli
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(xdgConfig .. "/rofi/scripts/rofi-keybinds.sh")) -- Open Rofi Keybinds
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(variables.menu .. ' -show window -theme "' .. xdgConfig .. '/rofi/style.rasi"')) -- Rofi Window Mode
 
--- Toggle External Screen Only When External Monitor
-hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd(xdgConfig .. "/hypr/scripts/hypr-montior-external-screen-only.sh"))
+-- Display profiles and dock-aware lid handling
+local displayProfile = xdgConfig .. "/hypr/scripts/display-profile.sh"
+hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd(displayProfile .. " menu"))
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(displayProfile .. " lid-closed"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(displayProfile .. " lid-open"), { locked = true })
 
 -- Move focus with mainMod + vim keybindings
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" })) -- Move Focus Left
