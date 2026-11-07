@@ -1,3 +1,7 @@
 /ENVIRONMENT.md
 /NEOVIM.md
 /nvim.log
+/.agents/
+/research/
+/zsh/.zcompdump*
+/pi/.pi/agent/models.json

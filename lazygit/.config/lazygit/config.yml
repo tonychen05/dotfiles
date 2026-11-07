@@ -1,0 +1,6 @@
+git:
+  diffRenderers:
+    - command: delta --no-gitconfig --dark --paging=never --line-numbers
+      colorArg: always
+    - command: difft --color=always --display=side-by-side
+      type: extDiff

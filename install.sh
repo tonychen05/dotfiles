@@ -6,7 +6,7 @@
 set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-PACKAGES=(bin git zsh vim gtk fastfetch fcitx5 ghostty gtk-3.0 gtk-4.0 hypr kitty mako nvim quickshell rofi sqlfluff starship swaync tmux uwsm wal wallpapers waybar yazi)
+PACKAGES=(bin git lazygit zsh vim gtk fastfetch fcitx5 ghostty gtk-3.0 gtk-4.0 hypr kitty mako nvim pi quickshell rofi sqlfluff starship swaync tmux uwsm wal wallpapers waybar yazi)
 
 command -v stow >/dev/null || { echo "install.sh: GNU Stow is required but not found on PATH." >&2; exit 1; }
 

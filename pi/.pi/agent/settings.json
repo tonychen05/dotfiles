@@ -1,0 +1,117 @@
+{
+  "images": {
+    "blockImages": false
+  },
+  "terminal": {
+    "showImages": false,
+    "showTerminalProgress": false
+  },
+  "hideThinkingBlock": false,
+  "quietStartup": true,
+  "theme": "dark",
+  "lastChangelogVersion": "1.5.0",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 17768,
+    "keepRecentTokens": 4000,
+    "modelOverrides": {
+      "llama.cpp/wekW/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M-GGUF:Q4_K_M": {
+        "reserveTokens": 8192,
+        "keepRecentTokens": 12000
+      }
+    }
+  },
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "collapseChangelog": true,
+  "packages": [
+    "npm:pi-web-access@0.14.0",
+    {
+      "source": "npm:@ryan_nookpi/pi-extension-codex-fast-mode@0.2.6",
+      "extensions": [
+        "-index.ts"
+      ]
+    },
+    "git:github.com/algal/pi-openai-server-compaction@c6d593087709e9481223dc6c6c2269b371b5e055",
+    {
+      "source": "git:github.com/DietrichGebert/ponytail",
+      "skills": [
+        "-skills/ponytail-audit/SKILL.md",
+        "-skills/ponytail-debt/SKILL.md",
+        "-skills/ponytail-gain/SKILL.md",
+        "-skills/ponytail-help/SKILL.md",
+        "-skills/ponytail-review/SKILL.md"
+      ]
+    },
+    "npm:pi-skills-manager",
+    "npm:@gotgenes/pi-permission-system",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-subagents"
+  ],
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6-luna",
+  "defaultThinkingLevel": "medium",
+  "codemode": {
+    "mode": "on"
+  },
+  "defaultTools": [
+    "+codemode"
+  ],
+  "skills": [
+    "-../../.agents/skills/writing-for-agents/SKILL.md",
+    "+../../.agents/skills/tony-dotfiles/SKILL.md",
+    "+../../.agents/skills/obsidian-markdown/SKILL.md",
+    "+../../.agents/skills/project-context-docs/SKILL.md",
+    "+../../.agents/skills/defuddle/SKILL.md",
+    "+../../.agents/skills/grill-me/SKILL.md",
+    "+../../.agents/skills/grill-with-docs/SKILL.md",
+    "+../../.agents/skills/find-skills/SKILL.md",
+    "+../../.agents/skills/tdd/SKILL.md",
+    "+../../.agents/skills/teach/SKILL.md",
+    "+../../.agents/skills/to-questionnaire/SKILL.md",
+    "+../../.agents/skills/to-spec/SKILL.md",
+    "+../../.agents/skills/to-tickets/SKILL.md",
+    "+../../.agents/skills/triage/SKILL.md",
+    "+../../.agents/skills/wait-what/SKILL.md",
+    "+../../.agents/skills/wayfinder/SKILL.md",
+    "+../../.agents/skills/wizard/SKILL.md",
+    "+../../.agents/skills/resolving-merge-conflicts/SKILL.md",
+    "+../../.agents/skills/research/SKILL.md",
+    "+../../.agents/skills/prototype/SKILL.md",
+    "+../../.agents/skills/json-canvas/SKILL.md",
+    "+../../.agents/skills/improve-codebase-architecture/SKILL.md",
+    "+../../.agents/skills/implement/SKILL.md",
+    "+../../.agents/skills/handoff/SKILL.md",
+    "+../../.agents/skills/grilling/SKILL.md",
+    "+../../.agents/skills/codebase-design/SKILL.md",
+    "+../../.agents/skills/code-review/SKILL.md",
+    "+../../.agents/skills/ask-matt/SKILL.md",
+    "+../../.agents/skills/domain-modeling/SKILL.md",
+    "-../../.agents/skills/diagnosing-bugs/SKILL.md",
+    "+../../.agents/skills/setup-matt-pocock-skills/SKILL.md",
+    "+skills/to-tickets/SKILL.md",
+    "+skills/to-spec/SKILL.md",
+    "+skills/to-questionnaire/SKILL.md"
+  ],
+  "enabledModels": [
+    "openai-codex/gpt-6-luna",
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "transport": "auto",
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "doubleEscapeAction": "none",
+  "modelThinkingLevels": {
+    "openai-codex/gpt-6-luna": "xhigh",
+    "openai-codex/gpt-6-sol": "medium",
+    "openai-codex/gpt-6.1-sol": "high"
+  },
+  "tuiMode": "fullscreen",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access@0.14.0\",\"scope\":\"user\"}": "0.14.0",
+    "{\"source\":\"git:github.com/algal/pi-openai-server-compaction@c6d593087709e9481223dc6c6c2269b371b5e055\",\"scope\":\"user\"}": "0.1.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "42.0.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.84.0"
+  }
+}
