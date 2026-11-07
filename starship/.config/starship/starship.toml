@@ -162,6 +162,9 @@ format = 'via [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
 symbol = ""
 format = '[ $symbol( $context) ]($style)'
 
+[gcloud]
+disabled = true
+
 [time]
 disabled = true
 time_format = "%R"
@@ -179,4 +182,3 @@ vimcmd_symbol = '[](bold fg:creen)'
 vimcmd_replace_one_symbol = '[](bold fg:purple)'
 vimcmd_replace_symbol = '[](bold fg:purple)'
 vimcmd_visual_symbol = '[](bold fg:lavender)'
-
