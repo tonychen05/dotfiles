@@ -46,6 +46,12 @@ return {
 
       vim.lsp.config("pyright", {
         capabilities = capabilities,
+        settings = {
+          python = {
+            venvPath = ".",
+            venv = ".venv",
+          },
+        },
       })
 
       vim.lsp.config("lua_ls", {
