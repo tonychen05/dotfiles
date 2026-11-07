@@ -3,6 +3,10 @@
 ---------------
 
 hl.config({
+    cursor = {
+        persistent_warps = true,
+    },
+
     input = {
         kb_layout = "us",
         kb_variant = "",
