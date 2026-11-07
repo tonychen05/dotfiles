@@ -12,6 +12,46 @@ hl.window_rule({
     suppress_event = "maximize",
 })
 
+-- Keep Zoom's home and meeting windows tiled; float its other windows.
+hl.window_rule({
+    name = "zoom-dialogs",
+    match = {
+        class = "zoom",
+        initial_title = "negative:^(Zoom Workplace( - .*)?|Meeting|Zoom Meeting)$",
+    },
+    float = true,
+    center = true,
+})
+
+-- shortcut: Zoom omits dialog parents; infer from focus until it supplies transient parents.
+hl.on("window.open", function(window)
+    if window.class ~= "zoom" or not window.floating then
+        return
+    end
+
+    local parent = hl.get_active_window()
+    if parent and parent.address == window.address then
+        parent = hl.get_last_window()
+    end
+    if
+        not parent or parent.class ~= "zoom" or parent.pid ~= window.pid
+        or parent.workspace.id ~= window.workspace.id
+    then
+        return
+    end
+
+    local at, size, monitor = parent.at, parent.size, window.monitor
+    local width, height = monitor.width / monitor.scale, monitor.height / monitor.scale
+    if monitor.transform % 2 == 1 then
+        width, height = height, width
+    end
+    hl.dispatch(hl.dsp.window.move({
+        window = window,
+        x = math.max(monitor.x, math.min(at.x + (size.x - window.size.x) / 2, monitor.x + width - window.size.x)),
+        y = math.max(monitor.y, math.min(at.y + (size.y - window.size.y) / 2, monitor.y + height - window.size.y)),
+    }))
+end)
+
 -- Pavucontrol floating
 hl.window_rule({
     name = "pavucontrol-floating",

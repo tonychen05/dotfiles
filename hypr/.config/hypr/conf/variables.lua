@@ -2,5 +2,5 @@ return {
     terminal = "ghostty",
     fileManager = "thunar",
     menu = "rofi",
-    browser = "brave",
+    browser = "brave-origin-nightly",
 }

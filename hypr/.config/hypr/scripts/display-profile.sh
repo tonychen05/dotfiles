@@ -35,7 +35,7 @@ enable_external() {
     local output="$1"
     local position="$2"
 
-    hyprctl eval "hl.monitor({ output = \"$output\", disabled = false, mode = \"preferred\", position = \"$position\", scale = 1 })"
+    hyprctl eval "hl.monitor({ output = \"$output\", disabled = false, mode = \"preferred\", position = \"$position\", scale = 1, mirror = \"none\" })"
 }
 
 disable_output() {
@@ -86,7 +86,7 @@ mirror() {
     fi
 
     enable_internal
-    hyprctl eval "hl.monitor({ output = \"${externals[0]}\", disabled = false, mode = \"preferred\", position = \"0x0\", scale = 1, mirror = \"$internal_output\" })"
+    hyprctl eval "hl.monitor({ output = \"${externals[0]}\", disabled = false, mode = \"1920x1080@60\", position = \"0x0\", scale = 1, mirror = \"$internal_output\" })"
     notify "Mirror: external display mirrors the laptop."
 }
 
@@ -96,7 +96,6 @@ laptop_only() {
     for output in "${externals[@]}"; do
         disable_output "$output"
     done
-    notify "Laptop display restored."
 }
 
 choose_profile() {

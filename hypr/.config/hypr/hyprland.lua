@@ -8,7 +8,7 @@ hl.monitor({
 
 hl.monitor({
     output = "DP-4",
-    mode = "1280x800",
+    mode = "preferred",
     position = "auto-right",
     scale = "1",
     bitdepth = 8,
