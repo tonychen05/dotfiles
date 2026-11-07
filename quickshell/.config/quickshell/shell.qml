@@ -92,7 +92,7 @@ ShellRoot {
           Wifi      {}
           Bluetooth { ownerId: bar.modelData.name }
           Battery   {}
-          Sound     {}
+          Sound     { ownerId: bar.modelData.name }
           Clock     {}
         }
       }

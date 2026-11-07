@@ -20,7 +20,7 @@ PopupWindow {
     item: popup.anchorItem
     edges: Edges.Bottom | Edges.Right
     gravity: Edges.Bottom | Edges.Left
-    margins.bottom: 6
+    margins.top: 6
   }
 
   onVisibleChanged: {
