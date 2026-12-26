@@ -103,7 +103,6 @@ ShellRoot {
         anchors.verticalCenter:   parent.verticalCenter
         width:  Math.min(titleText.implicitWidth + 24, bar.width - 2 * Math.max(leftGroup.width, rightGroup.width) - 32)
         height: 26
-        radius: 8
         color:  Colors.bg
         border.width: 1
         border.color: Colors.border

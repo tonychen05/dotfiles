@@ -6,7 +6,6 @@ import qs.modules
 
 Rectangle {
   color:          Colors.bg
-  radius:         10
   border.width:   1
   border.color:   Colors.border
   implicitHeight: 26
@@ -35,7 +34,6 @@ Rectangle {
           anchors.centerIn: parent
           width:  parent.implicitWidth - 4
           height: 18
-          radius: 8
           color:  btn.isActive  ? Colors.accent
                 : btn.hovered   ? Colors.hover
                 :                 "transparent"

@@ -98,7 +98,6 @@ Item {
         Layout.alignment: Qt.AlignTop
         Layout.preferredWidth:  iconImg.source.toString() !== "" ? 36 : 0
         Layout.preferredHeight: iconImg.source.toString() !== "" ? 36 : 0
-        radius: 8
         color:  Qt.rgba(1, 1, 1, 0.04)
         visible: iconImg.source.toString() !== ""
 
@@ -125,7 +124,6 @@ Item {
           Rectangle {
             Layout.preferredWidth:  6
             Layout.preferredHeight: 6
-            radius: 3
             color:  card.accent
           }
 

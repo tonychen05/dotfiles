@@ -12,8 +12,8 @@ hl.config({
     },
 
     general = {
-        gaps_in = 5,
-        gaps_out = 20,
+        gaps_in = 3,
+        gaps_out = 8,
         border_size = 2,
         -- https://wiki.hyprland.org/Configuring/Variables/#variable-types for info about colors
         col = {
@@ -29,8 +29,7 @@ hl.config({
 
     -- https://wiki.hyprland.org/Configuring/Variables/#decoration
     decoration = {
-        rounding = 10,
-        rounding_power = 2,
+        rounding = 0,
         -- Change transparency of focused and unfocused windows
         active_opacity = 1.0,
         inactive_opacity = 1.0,

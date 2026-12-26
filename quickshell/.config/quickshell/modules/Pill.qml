@@ -11,7 +11,6 @@ Rectangle {
   signal wheel(var wheel)
 
   color:          hovered ? Colors.surface : Colors.bg
-  radius:         8
   border.width:   1
   border.color:   Colors.border
   implicitHeight: 26

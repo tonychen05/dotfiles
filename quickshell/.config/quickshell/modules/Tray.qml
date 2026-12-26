@@ -9,7 +9,6 @@ import qs.modules
 
 Rectangle {
   color:          Colors.bg
-  radius:         8
   border.width:   1
   border.color:   Colors.border
   implicitHeight: 26
