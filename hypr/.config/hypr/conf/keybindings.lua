@@ -6,13 +6,25 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local xdgConfig = os.getenv("XDG_CONFIG_HOME")
 local variables = require("conf.variables")
 
+local function focusOrLaunchObsidian()
+    for _, window in ipairs(hl.get_windows({ class = "md.obsidian.Obsidian" })) do
+        local isSettings = window.initial_title:match("^Settings %- ")
+        local isMyVault = (" - " .. window.title):find(" - My Vault - Obsidian", 1, true)
+        if isMyVault and not isSettings then
+            hl.dispatch(hl.dsp.focus({ window = window }))
+            return
+        end
+    end
+    hl.dispatch(hl.dsp.exec_cmd("uwsm app -- obsidian 'obsidian://open?vault=My%20Vault'"))
+end
+
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("uwsm app -- " .. variables.terminal .. " +new-window")) -- Open Terminal
 hl.bind(mainMod .. " + C", hl.dsp.window.close()) -- Kill active window
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("uwsm app -- " .. variables.fileManager)) -- Open File Manager
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("uwsm app -- " .. variables.browser .. " --password-store=basic")) -- Open Browser
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(xdgConfig .. "/rofi/scripts/rofi-launcher.sh")) -- Open Rofi
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("uwsm app -- obsidian"))
+hl.bind(mainMod .. " + O", focusOrLaunchObsidian)
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" })) -- Toggle Floating
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen()) -- Toggle Fullscreen
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- Toggle Pseudo
