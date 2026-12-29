@@ -1,4 +1,19 @@
+os:
+  edit: |
+    if [ -n "$NVIM" ]; then
+      nvim --server "$NVIM" --remote-send '<C-\><C-n><Cmd>lua require("plugins.git").focus_lazygit_origin()<CR>' &&
+      nvim --server "$NVIM" --remote {{filename}} &&
+      nvim --server "$NVIM" --remote-send '<Cmd>lua require("plugins.git").finish_lazygit_edit()<CR>'
+    else
+      nvim {{filename}}
+    fi
+  editInTerminal: true
+
+gui:
+  mouseEvents: false
+
 git:
+  autoFetch: false
   diffRenderers:
     - command: delta --no-gitconfig --dark --paging=never --line-numbers
       colorArg: always
